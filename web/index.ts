@@ -22,6 +22,7 @@
 
 import { PlaceView } from '../../src/modules/venue/view';
 import type { Place, V3, Draw } from '../../src/modules/venue/set';
+import { textPic } from '../../src/modules/venue/glow-pics';
 import type { Format } from '../../src/modules/venue/client';
 
 /** The half width, depth and height of the room, metres; the depth of the table from the front wall. */
@@ -68,7 +69,8 @@ export const GATHERING: Place = {
     // The object at each position (podiums, a pulpit, a table, a drum set, chairs …) belongs to the position (props.ts).
     if (eye[2] >= D) return;
     const [fx, fy] = P([0, 3.0, D]);
-    g.fillStyle = c.ink; g.font = font(0.45 * ppm([0, 3, D] as V3)); g.textAlign = 'center'; g.textBaseline = 'bottom'; g.fillText('PRESENTERS', fx, fy);
+    // A picture (#106): while the camera moves the floor is drawn on the set's canvas, where a text restyles the page.
+    textPic(g, 'PRESENTERS', fx, fy, font(0.45 * ppm([0, 3, D] as V3)), c.ink, 'bottom');
   },
 };
 
