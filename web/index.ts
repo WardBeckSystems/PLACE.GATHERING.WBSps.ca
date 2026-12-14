@@ -20,10 +20,10 @@
  * Why a separate file: each place is its own module repo. Used by: src/app.ts (GatheringView).
  */
 
-import { PlaceView } from '../../src/modules/venue/view';
-import type { Place, V3, Draw } from '../../src/modules/venue/set';
-import { textPic } from '../../src/modules/venue/glow-pics';
-import type { Format } from '../../src/modules/venue/client';
+import { PlaceView } from '../../../../src/modules/venue/view';
+import type { Place, V3, Draw } from '../../../../src/modules/venue/set';
+import { textPic } from '../../../../src/modules/venue/glow-pics';
+import type { Format } from '../../../../src/modules/venue/client';
 
 /** The half width, depth and height of the room, metres; the depth of the table from the front wall. */
 const W = 6, D = 10, H = 3.2, TABLE = 2.0;
