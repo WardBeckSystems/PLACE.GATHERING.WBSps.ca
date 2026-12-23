@@ -42,7 +42,7 @@ const depthOf = (panDepth: number) => BACK_DEPTH + panDepth * (FRONT_DEPTH - BAC
 
 /** The GATHERING place. Why: the venue kit draws and pans from it. */
 export const GATHERING: Place = {
-  key: 'gathering', name: 'GATHERING', camY: 5.2, z0: 6.5, hmax: 2.2, r: 0.3, format0: '2.0',
+  key: 'gathering', name: 'GATHERING', cameraHeight: 5.2, cameraDepth: 6.5, hmax: 2.2, radius: 0.3, format0: '2.0',
   fit: [[-HALF_WIDTH, 0, 0], [HALF_WIDTH, 0, 0], [-HALF_WIDTH, HEIGHT, DEPTH], [HALF_WIDTH, HEIGHT, DEPTH]],
   home: (positionIndex) => { for (const [panDepth, acrossList] of ROWS) { if (positionIndex < acrossList.length) return [acrossList[positionIndex], panDepth]; positionIndex -= acrossList.length; } return [0, 0.5]; },
   clamp: (panAcross, panDepth) => [Math.max(-1, Math.min(1, panAcross)), Math.max(0, Math.min(1, panDepth))],
@@ -50,9 +50,9 @@ export const GATHERING: Place = {
   fromWorld: (worldAcross, worldDepth) => [worldAcross / (HALF_WIDTH * 0.88), (worldDepth - BACK_DEPTH) / (FRONT_DEPTH - BACK_DEPTH)],
   speakers: (format) => SPEAKERS[format],
   // Three podiums, the audience on chairs (user: "three podium"). A position can be anything (its WHAT).
-  props0: (positionNumber) => (positionNumber <= 3 ? 'PODIUM' : 'CHAIR'),
+  initialProperties: (positionNumber) => (positionNumber <= 3 ? 'PODIUM' : 'CHAIR'),
   drawFloor: (draw: Draw) => {
-    const { g: context, poly: polygon, P: project, c: colours, dpr: devicePixelRatio, font, ppm: pixelsPerMetre, eye } = draw;
+    const { context: context, polygon: polygon, project: project, colours: colours, pixelRatio: devicePixelRatio, font, ppm: pixelsPerMetre, eye } = draw;
     // The walls around the camera: the front with its screen, the sides.
     if (eye[2] < DEPTH) {
       polygon([[-HALF_WIDTH, 0, DEPTH], [HALF_WIDTH, 0, DEPTH], [HALF_WIDTH, HEIGHT, DEPTH], [-HALF_WIDTH, HEIGHT, DEPTH]], colours.drop);
