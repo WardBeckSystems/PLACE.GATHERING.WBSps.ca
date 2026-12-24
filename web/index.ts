@@ -22,7 +22,7 @@
 
 import { PlaceView } from '../../../../src/modules/venue/view';
 import type { Place, V3, Draw } from '../../../../src/modules/venue/set';
-import { textPic } from '../../../../src/modules/venue/glow-pics';
+import { textPicture } from '../../../../src/modules/venue/glow-pics';
 import type { Format } from '../../../../src/modules/venue/client';
 
 /** The half width, depth and height of the room, metres; the depth of the table from the front wall. */
@@ -70,7 +70,7 @@ export const GATHERING: Place = {
     if (eye[2] >= DEPTH) return;
     const [legendAcross, legendDown] = project([0, 3.0, DEPTH]);
     // A picture (#106): while the camera moves the floor is drawn on the set's canvas, where a text restyles the page.
-    textPic(context, 'PRESENTERS', legendAcross, legendDown, font(0.45 * pixelsPerMetre([0, 3, DEPTH] as V3)), colours.ink, 'bottom');
+    textPicture(context, 'PRESENTERS', legendAcross, legendDown, font(0.45 * pixelsPerMetre([0, 3, DEPTH] as V3)), colours.ink, 'bottom');
   },
 };
 
